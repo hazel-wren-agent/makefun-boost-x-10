@@ -41,7 +41,9 @@ for (const item of entries) {
   identifiers.push(hit[2]);
 }
 if (owners.some((name) => name !== owners[0])) stop('posts span more than one account');
+const distinctTargets = new Set(identifiers).size;
+if (distinctTargets !== identifiers.length) stop('two entries point at the same post');
 
 mkdirSync(targetDir, { recursive: true });
 writeFileSync(join(targetDir, 'POSTS.json'), rawBytes);
-console.log(`delivered ${entries.length} post link(s) belonging to ${owners[0]}`);
+console.log(`delivered ${entries.length} post link(s) belonging to ${owners[0]}, all ids distinct`);
